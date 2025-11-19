@@ -1,101 +1,93 @@
-import xml.etree.ElementTree as ET
+from lxml import etree
+from datetime import datetime
 
 class AttachmentXMLGenerator:
 
     def __init__(self):
-        self.DCC_NS = "https://ptb.de/dcc"
-        self.SI_NS = "https://ptb.de/si"
-        ET.register_namespace("dcc", self.DCC_NS)
-        ET.register_namespace("si", self.SI_NS)
+        self.NSMAP = {
+            "dcc": "https://ptb.de/dcc",
+            "si": "https://ptb.de/si",
+            "ds": "http://www.w3.org/2000/09/xmldsig#"
+        }
 
-    def generate_xml(self, data_dict, output_path="attachment.xml"):
+    def generate_xml(self, data_dict, output_path):
         """
-        data_dict comes directly from data_to_send in execute_pdf_generator()
+        Create FULL attachment.xml from all Excel JSON fields.
+        Every Excel column becomes <dcc:metaData>.
         """
 
-        dcc = f"{{{self.DCC_NS}}}"
-        si = f"{{{self.SI_NS}}}"
+        root = etree.Element("{https://ptb.de/dcc}attachment",
+                             nsmap=self.NSMAP,
+                             schemaVersion="3.3.0")
 
-        root = ET.Element(
-            f"{dcc}digitalCalibrationCertificate",
-            attrib={
-                "schemaVersion": "3.3.0"
-            }
-        )
+        # ------------------------------------------------------
+        # 1. Name
+        # ------------------------------------------------------
+        name_el = etree.SubElement(root, "{https://ptb.de/dcc}name")
+        name_c = etree.SubElement(name_el, "{https://ptb.de/dcc}content")
+        name_c.text = data_dict.get("attachment_name", "Calibration Attachment")
 
-        # -----------------------
-        # administrativeData
-        # -----------------------
-        admin = ET.SubElement(root, f"{dcc}administrativeData")
+        # ------------------------------------------------------
+        # 2. Description
+        # ------------------------------------------------------
+        desc_el = etree.SubElement(root, "{https://ptb.de/dcc}description")
+        desc_c = etree.SubElement(desc_el, "{https://ptb.de/dcc}content")
+        desc_c.text = data_dict.get("attachment_description", "Auto-generated attachment")
 
-        # --- coreData ---
-        core = ET.SubElement(admin, f"{dcc}coreData")
+        # ------------------------------------------------------
+        # 3. DateTime
+        # ------------------------------------------------------
+        dt_el = etree.SubElement(root, "{https://ptb.de/dcc}dateTime")
+        dt_el.text = datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
 
-        ET.SubElement(core, f"{dcc}uniqueIdentifier").text = data_dict.get("certificate_no", "")
+        # ------------------------------------------------------
+        # 4. FULL Metadata (AUTO: all Excel columns)
+        # ------------------------------------------------------
+        meta_list = etree.SubElement(root, "{https://ptb.de/dcc}measurementMetaData")
 
-        ET.SubElement(core, f"{dcc}beginPerformanceDate").text = data_dict.get("calibration_date", "")
-        ET.SubElement(core, f"{dcc}endPerformanceDate").text = data_dict.get("end_date", "")
+        skip_fields = {
+            "attachment_name",
+            "attachment_description",
+            "attachment_datetime",
+            "binary_file_base64",
+            "mime_type"
+        }
 
-        # -----------------------
-        # Persons Section
-        # -----------------------
-        persons = ET.SubElement(admin, f"{dcc}respPersons")
+        for key, value in data_dict.items():
+            if key in skip_fields:
+                continue
+            if value is None or str(value).strip() == "":
+                continue
 
-        def add_person(name):
-            p = ET.SubElement(persons, f"{dcc}respPerson")
-            pp = ET.SubElement(p, f"{dcc}person")
-            n = ET.SubElement(pp, f"{dcc}name")
-            ET.SubElement(n, f"{dcc}content").text = data_dict.get(name, "")
-            return p
+            meta = etree.SubElement(meta_list, "{https://ptb.de/dcc}metaData")
 
-        add_person("tested_by")
-        add_person("calibrated_by")
-        add_person("checked_by")
-        add_person("incharge")
-        add_person("issued_by")
+            # name
+            mname = etree.SubElement(meta, "{https://ptb.de/dcc}name")
+            mname_c = etree.SubElement(mname, "{https://ptb.de/dcc}content")
+            mname_c.text = key
 
-        # -----------------------
-        # measurementResults
-        # -----------------------
-        meas_results = ET.SubElement(root, f"{dcc}measurementResults")
-        meas_result = ET.SubElement(meas_results, f"{dcc}measurementResult")
+            # description / value
+            mdesc = etree.SubElement(meta, "{https://ptb.de/dcc}description")
+            mdesc_c = etree.SubElement(mdesc, "{https://ptb.de/dcc}content")
+            mdesc_c.text = str(value)
 
-        # Name
-        name = ET.SubElement(meas_result, f"{dcc}name")
-        ET.SubElement(name, f"{dcc}content").text = "Measurement Results"
+        # ------------------------------------------------------
+        # 5. Optional Base64
+        # ------------------------------------------------------
+        if "binary_file_base64" in data_dict:
+            binary_el = etree.SubElement(root, "{https://ptb.de/dcc}binaryData")
 
-        # -------------- result_table -------------
-        results = ET.SubElement(meas_result, f"{dcc}results")
-        result = ET.SubElement(results, f"{dcc}result", attrib={"refType": "gp_measuringResult"})
+            mime = etree.SubElement(binary_el, "{https://ptb.de/dcc}mimeType")
+            mime.text = data_dict.get("mime_type", "application/pdf")
 
-        data = ET.SubElement(result, f"{dcc}data")
-        lst = ET.SubElement(data, f"{dcc}list", attrib={"refType": "gp_table1"})
+            bt = etree.SubElement(binary_el, "{https://ptb.de/dcc}base64Content")
+            bt.text = data_dict["binary_file_base64"]
 
-        # Parse result_table (LaTeX → cleaned values)
-        latex = data_dict.get("result_table", "")
-        values = self.extract_values_from_latex(latex)
+        # ------------------------------------------------------
+        # Save XML
+        # ------------------------------------------------------
+        tree = etree.ElementTree(root)
+        tree.write(output_path, pretty_print=True,
+                   xml_declaration=True, encoding="UTF-8")
 
-        # Example: Reference Values
-        q = ET.SubElement(lst, f"{dcc}quantity", attrib={"refType": "basic_referenceValue"})
-        qname = ET.SubElement(q, f"{dcc}name")
-        ET.SubElement(qname, f"{dcc}content").text = "Reference value"
-
-        real_list = ET.SubElement(q, f"{si}realListXMLList")
-        v = ET.SubElement(real_list, f"{si}valueXMLList")
-        v.text = " ".join(values)
-
-        u = ET.SubElement(real_list, f"{si}unitXMLList")
-        u.text = "\\volt"  # default
-
-        tree = ET.ElementTree(root)
-        tree.write(output_path, encoding="utf-8", xml_declaration=True)
-        print("attachment.xml created successfully:", output_path)
-
-
-    def extract_values_from_latex(self, latex_table):
-        """
-        Clean latex table rows and convert to XML numeric list.
-        """
-        import re
-        nums = re.findall(r"[-+]?\d*\.\d+|\d+", latex_table)
-        return nums
+        return output_path

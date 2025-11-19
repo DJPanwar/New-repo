@@ -587,8 +587,15 @@ class Generator:
        
         ##--------------------new-start------------------------------------------------------------------------------
         # Normalize the embed_file path to use forward slashes for LaTeX
-        latex_embed_file_path = embed_file.replace(os.sep, '/')
-        embedding = f"\\embedfile{{{latex_embed_file_path}}}" if attach_data else ""
+
+        if attach_data:
+        # PDF/A-3 compatible embedding with a display name
+            latex_embed_file_path = embed_file.replace(os.sep, '/')
+            file_name_only = os.path.basename(embed_file)
+            embedding = f"\\embedfile[desc={{Attached XML: {file_name_only}}}, mimetype=application/xml]{{{latex_embed_file_path}}}"
+        else:
+            embedding = ""
+            
         ##--------------------new-end------------------------------------------------------------------------------
         latex_template = f"""
         \\DocumentMetadata{{

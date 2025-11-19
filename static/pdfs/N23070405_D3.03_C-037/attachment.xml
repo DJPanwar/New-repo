@@ -1,2 +1,263 @@
-<?xml version='1.0' encoding='utf-8'?>
-<dcc:digitalCalibrationCertificate xmlns:dcc="https://ptb.de/dcc" xmlns:si="https://ptb.de/si" schemaVersion="3.3.0"><dcc:administrativeData><dcc:coreData><dcc:uniqueIdentifier>N23070405/D3.03/C-037</dcc:uniqueIdentifier><dcc:beginPerformanceDate>12.07.2023</dcc:beginPerformanceDate><dcc:endPerformanceDate>12 07 2023</dcc:endPerformanceDate></dcc:coreData><dcc:respPersons><dcc:respPerson><dcc:person><dcc:name><dcc:content /></dcc:name></dcc:person></dcc:respPerson><dcc:respPerson><dcc:person><dcc:name><dcc:content>VINOD KUMAR TANWAR</dcc:content></dcc:name></dcc:person></dcc:respPerson><dcc:respPerson><dcc:person><dcc:name><dcc:content>VED VARUN AGRAWAL</dcc:content></dcc:name></dcc:person></dcc:respPerson><dcc:respPerson><dcc:person><dcc:name><dcc:content>Dr. RAJESH</dcc:content></dcc:name></dcc:person></dcc:respPerson><dcc:respPerson><dcc:person><dcc:name><dcc:content /></dcc:name></dcc:person></dcc:respPerson></dcc:respPersons></dcc:administrativeData><dcc:measurementResults><dcc:measurementResult><dcc:name><dcc:content>Measurement Results</dcc:content></dcc:name><dcc:results><dcc:result refType="gp_measuringResult"><dcc:data><dcc:list refType="gp_table1"><dcc:quantity refType="basic_referenceValue"><dcc:name><dcc:content>Reference value</dcc:content></dcc:name><si:realListXMLList><si:valueXMLList>2.7142857142857144 2.7142857142857144 2.7142857142857144 2.7142857142857144 2.7142857142857144 2.7142857142857144 2.7142857142857144 1 1 7 1 10 9.500000 9.600000 0.1 0.1 2 2 20 19.300000 19.400000 0.1 0.1 2 3 50 48.200000 48.400000 0.2 0.2 2 4 100 97.100000 97.400000 0.3 0.3 2 5 150 146.100000 146.400000 0.3 0.5 2 6 270 259.500000 260.300000 0.8 0.9 2 3.1666666666666665 3.1666666666666665 3.1666666666666665 3.1666666666666665 3.1666666666666665 3.1666666666666665 2 2 6 1 6.600000 6.400000 0.1 2.170000 2 4.400000 4.500000 0.1 2.000000 3.1666666666666665 3.1666666666666665 3.1666666666666665 3.1666666666666665 3.1666666666666665 3.1666666666666665 3 3 6 1 50 50 50.017900 0.00041 2.050000 3.1666666666666665 3.1666666666666665 3.1666666666666665 3.1666666666666665 3.1666666666666665 3.1666666666666665 4 4 6 1 50 50 51.012800 0.0005 2.110000</si:valueXMLList><si:unitXMLList>\volt</si:unitXMLList></si:realListXMLList></dcc:quantity></dcc:list></dcc:data></dcc:result></dcc:results></dcc:measurementResult></dcc:measurementResults></dcc:digitalCalibrationCertificate>
+<?xml version='1.0' encoding='UTF-8'?>
+<dcc:attachment xmlns:dcc="https://ptb.de/dcc" xmlns:si="https://ptb.de/si" xmlns:ds="http://www.w3.org/2000/09/xmldsig#" schemaVersion="3.3.0">
+  <dcc:name>
+    <dcc:content>Calibration Attachment</dcc:content>
+  </dcc:name>
+  <dcc:description>
+    <dcc:content>Auto-generated attachment</dcc:content>
+  </dcc:description>
+  <dcc:dateTime>2025-11-18T23:49:43</dcc:dateTime>
+  <dcc:measurementMetaData>
+    <dcc:metaData>
+      <dcc:name>
+        <dcc:content>certificate_no</dcc:content>
+      </dcc:name>
+      <dcc:description>
+        <dcc:content>N23070405/D3.03/C-037</dcc:content>
+      </dcc:description>
+    </dcc:metaData>
+    <dcc:metaData>
+      <dcc:name>
+        <dcc:content>device_name</dcc:content>
+      </dcc:name>
+      <dcc:description>
+        <dcc:content>Defibrillator Analyser</dcc:content>
+      </dcc:description>
+    </dcc:metaData>
+    <dcc:metaData>
+      <dcc:name>
+        <dcc:content>end_date</dcc:content>
+      </dcc:name>
+      <dcc:description>
+        <dcc:content>12 07 2023</dcc:content>
+      </dcc:description>
+    </dcc:metaData>
+    <dcc:metaData>
+      <dcc:name>
+        <dcc:content>next_date</dcc:content>
+      </dcc:name>
+      <dcc:description>
+        <dcc:content>12 07 2024</dcc:content>
+      </dcc:description>
+    </dcc:metaData>
+    <dcc:metaData>
+      <dcc:name>
+        <dcc:content>calibrated_for</dcc:content>
+      </dcc:name>
+      <dcc:description>
+        <dcc:content>Biomedical Metrology Section National Physical Laboratory, New Delhi, 110012 \\
+Customer Ref. No. Nil \\
+Date: 10-07-2023</dcc:content>
+      </dcc:description>
+    </dcc:metaData>
+    <dcc:metaData>
+      <dcc:name>
+        <dcc:content>description</dcc:content>
+      </dcc:name>
+      <dcc:description>
+        <dcc:content>Defibrillator Analyser \\
+Model No.: 7000DP, Sr. No.: 3819017 \\
+Make: Fluke Biomedical</dcc:content>
+      </dcc:description>
+    </dcc:metaData>
+    <dcc:metaData>
+      <dcc:name>
+        <dcc:content>env_conditions</dcc:content>
+      </dcc:name>
+      <dcc:description>
+        <dcc:content>Temperature: (25  \textpm  2) \textdegree C \\
+Relative Humidity: (50  \textpm  10) \%</dcc:content>
+      </dcc:description>
+    </dcc:metaData>
+    <dcc:metaData>
+      <dcc:name>
+        <dcc:content>stds_used</dcc:content>
+      </dcc:name>
+      <dcc:description>
+        <dcc:content>1. Digital Storage Oscilloscope (Model No.: TBS 2072; Sr. No.: C020293; Make: Tektronix);  \\
+(-182.8 to -582.4) \si{mV}  \textpm  1.5 \si{mV} (k=2.32) ;  \\
+(215.8 to 2207) \si{mV}  \textpm  (1.5 to 2.0) \si{mV} (k=2.02 to 2.32);  \\
+Time (sec): (19.994  \textpm  1 x 10-3) \si{µs} (k=2) \\
+2. High Voltage Divider (Model No.: VD 15-8.3-A-LB-AL; \\
+Sr. No.: 170313, Make: Ross Engg. Corp.), \\
+(1000:1) 0.9975  \textpm  0.1 \% (k=2.1) \\
+3. Digital Multimeter (Model No. 8846A; Sr.No.: 3641001; Make: Fluke); \\
+(19.0009  \textpm  0.0003) \si{\textohm} (k=2) \\
+4. Defibrillator (Model No.: TEC5621; S. No.: 01273; \\
+Make: Nihon Kohden); \\
+(9.5  \textpm  0.1) \si{J} (k=2.16) \\
+(19.3  \textpm  0.1) \si{J} (k=2.00) \\
+(48.2  \textpm  0.2) \si{J} (k=2.13) \\
+(97.1  \textpm  0.3) \si{J} (k=2.00) \\
+(146.1  \textpm  0.5) \si{J} (k=2.06) \\
+(259.5  \textpm  0.8) \si{J} (k=2.05)</dcc:content>
+      </dcc:description>
+    </dcc:metaData>
+    <dcc:metaData>
+      <dcc:name>
+        <dcc:content>tracability</dcc:content>
+      </dcc:name>
+      <dcc:description>
+        <dcc:content>The standards used for calibration are traceable to National Standards, which realize the units of quantities according to the International System of Units (SI)</dcc:content>
+      </dcc:description>
+    </dcc:metaData>
+    <dcc:metaData>
+      <dcc:name>
+        <dcc:content>procedure</dcc:content>
+      </dcc:name>
+      <dcc:description>
+        <dcc:content>Calibration procedure as specified in Sub-Div \# 3.03/ Doc3/CP \#2</dcc:content>
+      </dcc:description>
+    </dcc:metaData>
+    <dcc:metaData>
+      <dcc:name>
+        <dcc:content>calibrated_by</dcc:content>
+      </dcc:name>
+      <dcc:description>
+        <dcc:content>VINOD KUMAR TANWAR</dcc:content>
+      </dcc:description>
+    </dcc:metaData>
+    <dcc:metaData>
+      <dcc:name>
+        <dcc:content>checked_by</dcc:content>
+      </dcc:name>
+      <dcc:description>
+        <dcc:content>VED VARUN AGRAWAL</dcc:content>
+      </dcc:description>
+    </dcc:metaData>
+    <dcc:metaData>
+      <dcc:name>
+        <dcc:content>incharge</dcc:content>
+      </dcc:name>
+      <dcc:description>
+        <dcc:content>Dr. RAJESH</dcc:content>
+      </dcc:description>
+    </dcc:metaData>
+    <dcc:metaData>
+      <dcc:name>
+        <dcc:content>result_table</dcc:content>
+      </dcc:name>
+      <dcc:description>
+        <dcc:content>\begin{longtable}{|&gt;{\centering}p{2.7142857142857144cm}|&gt;{\centering}p{2.7142857142857144cm}|&gt;{\centering}p{2.7142857142857144cm}|&gt;{\centering}p{2.7142857142857144cm}|&gt;{\centering}p{2.7142857142857144cm}|&gt;{\centering}p{2.7142857142857144cm}|&gt;{\centering\arraybackslash}p{2.7142857142857144cm}|}
+\caption{This is Table 1} \\ \hline
+
+Sr. No. &amp; Energy applied (J) to UUC &amp; Calculated (J) level &amp; Measured Energy (J) level of UUC &amp; Energy correction (J) 
+(Ecalculated-Emeasured) &amp; Uncertainty (J) &amp; Coverage Factor (k) \\ \hline
+
+\endfirsthead
+\caption[]{This is Table 1} \\ \hline
+
+Sr. No. &amp; Energy applied (J) to UUC &amp; Calculated (J) level &amp; Measured Energy (J) level of UUC &amp; Energy correction (J) 
+(Ecalculated-Emeasured) &amp; Uncertainty (J) &amp; Coverage Factor (k) \\ \hline
+
+\endhead
+
+\multicolumn{7}{r}{Continued on next page} \\ \hline
+
+\endfoot
+
+\endlastfoot
+1 &amp; 10 &amp; 9.500000 &amp; 9.600000 &amp; (-) 0.1 &amp;  \textpm  0.1 &amp; 2 \\ \hline
+2 &amp; 20 &amp; 19.300000 &amp; 19.400000 &amp; (-) 0.1 &amp;  \textpm  0.1 &amp; 2 \\ \hline
+3 &amp; 50 &amp; 48.200000 &amp; 48.400000 &amp; (-) 0.2 &amp;  \textpm  0.2 &amp; 2 \\ \hline
+4 &amp; 100 &amp; 97.100000 &amp; 97.400000 &amp; (-) 0.3 &amp;  \textpm  0.3 &amp; 2 \\ \hline
+5 &amp; 150 &amp; 146.100000 &amp; 146.400000 &amp; (-) 0.3 &amp;  \textpm  0.5 &amp; 2 \\ \hline
+6 &amp; 270 &amp; 259.500000 &amp; 260.300000 &amp; (-) 0.8 &amp;  \textpm  0.9 &amp; 2 \\ \hline
+\end{longtable}
+\begin{longtable}{|&gt;{\centering}p{3.1666666666666665cm}|&gt;{\centering}p{3.1666666666666665cm}|&gt;{\centering}p{3.1666666666666665cm}|&gt;{\centering}p{3.1666666666666665cm}|&gt;{\centering}p{3.1666666666666665cm}|&gt;{\centering\arraybackslash}p{3.1666666666666665cm}|}
+\caption{This is Table 2} \\ \hline
+
+Sr. No. &amp; Discharge Time &amp; Calculated Discharge Time (ms) &amp; Measured Discharge Time (ms) &amp; Uncertainty (J) &amp; Coverage Factor (k) \\ \hline
+
+\endfirsthead
+\caption[]{This is Table 2} \\ \hline
+
+Sr. No. &amp; Discharge Time &amp; Calculated Discharge Time (ms) &amp; Measured Discharge Time (ms) &amp; Uncertainty (J) &amp; Coverage Factor (k) \\ \hline
+
+\endhead
+
+\multicolumn{6}{r}{Continued on next page} \\ \hline
+
+\endfoot
+
+\endlastfoot
+1 &amp; Discharge Time (Positive Pulse Width) &amp; 6.600000 &amp; 6.400000 &amp;  \textpm  0.1 &amp; 2.170000 \\ \hline
+2 &amp; Discharge Time (Negative Pulse Wdith) &amp; 4.400000 &amp; 4.500000 &amp;  \textpm  0.1 &amp; 2.000000 \\ \hline
+\end{longtable}
+\begin{longtable}{|&gt;{\centering}p{3.1666666666666665cm}|&gt;{\centering}p{3.1666666666666665cm}|&gt;{\centering}p{3.1666666666666665cm}|&gt;{\centering}p{3.1666666666666665cm}|&gt;{\centering}p{3.1666666666666665cm}|&gt;{\centering\arraybackslash}p{3.1666666666666665cm}|}
+\caption{This is Table 3} \\ \hline
+
+Sr. No. &amp; Defribillator Analyser Load Resistance (\textohm) &amp; Expected Value (\textohm) &amp; Measured Value (\textohm) &amp; Uncertainty (\textohm) &amp; Coverage Factor (k) \\ \hline
+
+\endfirsthead
+\caption[]{This is Table 3} \\ \hline
+
+Sr. No. &amp; Defribillator Analyser Load Resistance (\textohm) &amp; Expected Value (\textohm) &amp; Measured Value (\textohm) &amp; Uncertainty (\textohm) &amp; Coverage Factor (k) \\ \hline
+
+\endhead
+
+\multicolumn{6}{r}{Continued on next page} \\ \hline
+
+\endfoot
+
+\endlastfoot
+1 &amp; 50 &amp; 50 &amp; 50.017900 &amp;   \textpm  0.00041 &amp; 2.050000 \\ \hline
+\end{longtable}
+\begin{longtable}{|&gt;{\centering}p{3.1666666666666665cm}|&gt;{\centering}p{3.1666666666666665cm}|&gt;{\centering}p{3.1666666666666665cm}|&gt;{\centering}p{3.1666666666666665cm}|&gt;{\centering}p{3.1666666666666665cm}|&gt;{\centering\arraybackslash}p{3.1666666666666665cm}|}
+\caption{This is Table 4} \\ \hline
+
+Sr. No. &amp; Defribillator Analyser Load Resistance (\textohm) &amp; Expected Value (\textohm) &amp; Measured Value (\textohm) &amp; Uncertainty (\textohm) &amp; Coverage Factor (k) \\ \hline
+
+\endfirsthead
+\caption[]{This is Table 4} \\ \hline
+
+Sr. No. &amp; Defribillator Analyser Load Resistance (\textohm) &amp; Expected Value (\textohm) &amp; Measured Value (\textohm) &amp; Uncertainty (\textohm) &amp; Coverage Factor (k) \\ \hline
+
+\endhead
+
+\multicolumn{6}{r}{Continued on next page} \\ \hline
+
+\endfoot
+
+\endlastfoot
+1 &amp; 50 &amp; 50 &amp; 51.012800 &amp;   \textpm  0.0005 &amp; 2.110000 \\ \hline
+\end{longtable}
+</dcc:content>
+      </dcc:description>
+    </dcc:metaData>
+    <dcc:metaData>
+      <dcc:name>
+        <dcc:content>result_desc</dcc:content>
+      </dcc:name>
+      <dcc:description>
+        <dcc:content>The expanded uncertainty in wavelength measurement at NPL. is  \textpm 0.5 m. \\
+The reported uncertainty is at Coverage factor 1-2, which corresponds to a coverage probability of approximately 95\% for a normal distribution</dcc:content>
+      </dcc:description>
+    </dcc:metaData>
+    <dcc:metaData>
+      <dcc:name>
+        <dcc:content>calibration_date</dcc:content>
+      </dcc:name>
+      <dcc:description>
+        <dcc:content>12.07.2023</dcc:content>
+      </dcc:description>
+    </dcc:metaData>
+    <dcc:metaData>
+      <dcc:name>
+        <dcc:content>remarks</dcc:content>
+      </dcc:name>
+      <dcc:description>
+        <dcc:content>(i) The measured values of peak wavelength are representation of the nearest reference Standard spectral lines as shown by the Spectrometer at the interval of each 0.1 mm. \\
+(ii) NPL identification No. of the Spectrometer for wavelength measurement is 402/0PT/202</dcc:content>
+      </dcc:description>
+    </dcc:metaData>
+    <dcc:metaData>
+      <dcc:name>
+        <dcc:content>doi_no</dcc:content>
+      </dcc:name>
+      <dcc:description>
+        <dcc:content>X</dcc:content>
+      </dcc:description>
+    </dcc:metaData>
+  </dcc:measurementMetaData>
+</dcc:attachment>
